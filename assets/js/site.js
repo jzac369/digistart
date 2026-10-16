@@ -36,6 +36,7 @@
     };
     form.addEventListener('submit', async function(e){
       e.preventDefault();
+      if(!form.reportValidity()) return;
       var email = form.elements.email.value.trim();
       var phone = form.elements.phone.value.trim();
       if(!email && !phone){

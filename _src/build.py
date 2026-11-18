@@ -1,10 +1,14 @@
 # Skladá stránky webu DigiStart zo spoločnej hlavičky, pätičky a obsahu stránok.
 # Použitie: python build.py <cieľový priečinok webu>
-import sys, os, re, html
+import sys, os, re, html, hashlib
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 SITE = 'https://digistart.sk/'
+
+def ver(rel):
+    # krátky odtlačok obsahu, aby prehliadač po zmene načítal novú verziu súboru
+    return hashlib.md5(open(os.path.join(OUT, rel), 'rb').read()).hexdigest()[:8]
 
 NAV = [
     ('kurzy.html', 'Kurzy'),
@@ -46,10 +50,10 @@ FOOTER = '''<footer class="site-footer">
     <div class="footer-grid">
       <div>
         <a class="footer-logo" href="index.html"><img src="assets/img/logo.webp" alt="DigiStart.sk" width="646" height="118" loading="lazy"></a>
-        <p>Kurzy digitálnych zručností pre seniorov a začiatočníkov. Piešťany, Nitra a okolie.</p>
+        <p>Škola digitálnych zručností pre seniorov a začiatočníkov. Bez známok a bez stresu. Piešťany, Nitra a okolie.</p>
       </div>
       <div>
-        <h3>Stránky</h3>
+        <h3>Obsah zošita</h3>
         <ul>
           <li><a href="kurzy.html">Kurzy</a></li>
           <li><a href="rezervacia.html">Rezervácia termínu</a></li>
@@ -120,11 +124,11 @@ def page(name):
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#17375E">
+<meta name="theme-color" content="#2F6D5A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v={ver('assets/css/site.css')}">
 {extra_head}
 </head>
 <body>
@@ -136,7 +140,7 @@ def page(name):
 
 {FOOTER}
 
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v={ver('assets/js/site.js')}" defer></script>
 </body>
 </html>
 '''

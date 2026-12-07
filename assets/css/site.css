@@ -591,7 +591,7 @@ button.bk-day{cursor:pointer; font-weight:700;}
 .wcard h3{font-size:25px; margin:0;}
 .wtag{display:inline-block; font-family:'Source Sans 3','Atkinson Hyperlegible',sans-serif; font-size:14px; letter-spacing:.08em; vertical-align:4px; padding:2px 8px; border-radius:4px; background:var(--cover); color:#fff;}
 .wsub{color:var(--blue); font-size:21px; margin:2px 0 10px;}
-.wcard p:last-child{margin-bottom:0; line-height:32px;}
+.wcard p:not(.wmeta):not(.wsub):not(.wlink){margin-bottom:0; line-height:32px;}
 .wcard-more{background:var(--paper); border-style:dashed; box-shadow:none; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;}
 .wcard-more::before{display:none;}
 .wcard-more h3{color:var(--red); font-size:28px; margin-bottom:6px;}
@@ -616,3 +616,5 @@ button.bk-day{cursor:pointer; font-weight:700;}
 .contact-me p{margin:0; color:var(--muted); font-size:17px; line-height:1.4;}
 .contact-me .hand{color:var(--blue); font-size:26px;}
 .cert-main figcaption{text-align:left; left:16px; right:auto;}
+.wcard .wlink{margin:12px 0 0 !important; line-height:1.4 !important;}
+.wcard .wlink a{font-weight:700;}

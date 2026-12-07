@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Správca: účet vo Firebase Authentication. Skutočný e-mail správcu je len vo Firebase konzole, nie v repozitári.
+    function dsAdmin() {
+      return request.auth != null && request.auth.token.email == 'EMAIL_SPRAVCU';
+    }
+
+    function dsValidBooking(d) {
+      return d.keys().hasOnly(['terminId', 'nazov', 'datum', 'meno', 'telefon', 'email', 'pocet', 'poznamka', 'vytvorene'])
+        && d.terminId is string
+        && d.meno is string && d.meno.size() >= 2 && d.meno.size() <= 90
+        && d.telefon is string && d.telefon.size() >= 6 && d.telefon.size() <= 25
+        && d.email is string && d.email.size() <= 110
+        && d.poznamka is string && d.poznamka.size() <= 900
+        && d.pocet is int && d.pocet >= 1 && d.pocet <= 3
+        && d.vytvorene == request.time;
+    }
+
+    // Termíny: vidí ich každý. Verejnosť smie len zvýšiť počet obsadených miest,
+    // a to iba spolu s vytvorením zodpovedajúcej rezervácie a nie nad kapacitu.
+    match /terminy/{termId} {
+      allow read: if true;
+      allow create, delete: if dsAdmin();
+      allow update: if dsAdmin() || dsPublicBooking(termId);
+
+      function dsPublicBooking(termId) {
+        let next = request.resource.data;
+        let b = getAfter(/databases/$(database)/documents/rezervacie/$(next.lastBooking)).data;
+        return next.diff(resource.data).affectedKeys().hasOnly(['obsadene', 'lastBooking'])
+          && resource.data.aktivny == true
+          && !exists(/databases/$(database)/documents/rezervacie/$(next.lastBooking))
+          && b.terminId == termId
+          && next.obsadene == resource.data.obsadene + b.pocet
+          && next.obsadene <= resource.data.kapacita;
+      }
+    }
+
+    // Rezervácie: verejnosť ich smie len vytvoriť (spolu s úpravou termínu), čítať ich smie len správca.
+    match /rezervacie/{bookingId} {
+      allow read, update, delete: if dsAdmin();
+      allow create: if dsValidBooking(request.resource.data)
+        && getAfter(/databases/$(database)/documents/terminy/$(request.resource.data.terminId)).data.lastBooking == bookingId
+        && get(/databases/$(database)/documents/terminy/$(request.resource.data.terminId)).data.aktivny == true;
+    }
+  }
+}

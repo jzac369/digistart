@@ -18,6 +18,9 @@
   --line:#D9D3C4;
   --maxw:1160px;
   --hard:4px 4px 0 var(--ink);
+  --edge:#E6E0D0;
+  --soft:0 1px 2px rgba(31,39,51,.05), 0 6px 18px rgba(31,39,51,.08);
+  --soft-lg:0 1px 2px rgba(31,39,51,.06), 0 8px 24px rgba(31,39,51,.10), 0 24px 48px rgba(31,39,51,.08);
 }
 
 *{box-sizing:border-box;}
@@ -63,8 +66,8 @@ p{margin:0 0 1em;}
 .site-header{position:sticky; top:0; z-index:50; background:var(--cover); color:#fff; transition:box-shadow .2s;}
 .site-header.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.18);}
 .header-row{display:flex; align-items:center; gap:22px; min-height:78px;}
-.brand{background:#fff; border-radius:8px; padding:7px 12px; display:block;}
-.brand img{height:32px; width:auto;}
+.brand{display:block; padding:4px 0;}
+.brand img{height:36px; width:auto;}
 .main-nav{display:flex; gap:2px; margin-left:auto;}
 .main-nav a{color:#fff; text-decoration:none; font-weight:700; font-size:17px; padding:8px 10px; border-radius:8px; white-space:nowrap;}
 .main-nav a:hover{background:rgba(255,255,255,.12); color:#fff;}
@@ -206,7 +209,7 @@ p{margin:0 0 1em;}
 
 /* Hodina v 4 krokoch */
 .lesson{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:10px;}
-.les{background:#fff; border:2px solid var(--ink); border-radius:6px; padding:22px 20px; box-shadow:5px 5px 0 var(--ink);}
+.les{background:#fff; border:1px solid var(--edge); border-radius:12px; padding:22px 20px; box-shadow:var(--soft);}
 .les .n{font:700 44px/1 'Kalam',cursive; color:var(--blue);}
 .les h3{font-size:24px; margin:8px 0;}
 .les p{font-size:17px; line-height:1.5; margin:0; color:var(--muted);}
@@ -227,8 +230,8 @@ p{margin:0 0 1em;}
 }
 
 /* ---------- Rozvrh (zoznam kurzov) ---------- */
-.timetable{width:100%; border-collapse:collapse; background:#fff; border:2px solid var(--ink); box-shadow:6px 6px 0 var(--ink);}
-.timetable th, .timetable td{border:1.5px solid var(--ink); padding:16px 18px; text-align:left; vertical-align:top;}
+.timetable{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:12px; background:#fff; border:1px solid var(--edge); box-shadow:var(--soft);}
+.timetable th, .timetable td{border:0; border-top:1px solid var(--edge); padding:16px 18px; text-align:left; vertical-align:top;}
 .timetable th{background:var(--cover); color:#fff; font-family:'Zilla Slab',serif; font-size:20px;}
 .timetable td:first-child{font-family:'Zilla Slab',serif; font-weight:700; font-size:22px; width:34%; line-height:1.2;}
 .timetable td small{display:block; font-family:'Kalam',cursive; font-weight:700; font-size:19px; color:var(--red); margin-top:4px;}
@@ -240,7 +243,7 @@ p{margin:0 0 1em;}
   .timetable, .timetable tbody, .timetable tr, .timetable td{display:block; width:100%;}
   .timetable thead{display:none;}
   .timetable{border:0; box-shadow:none; background:none;}
-  .timetable tr{background:#fff; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); margin-bottom:16px; border-radius:6px;}
+  .timetable tr{background:#fff; border:1px solid var(--edge); box-shadow:var(--soft); margin-bottom:16px; border-radius:12px;}
   .timetable td{border:0; padding:4px 16px;}
   .timetable td:first-child{width:auto; padding-top:14px;}
   .timetable td:last-child{padding-bottom:14px;}
@@ -285,7 +288,7 @@ p{margin:0 0 1em;}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:860px;}
-.faq details{background:#fff; border:2px solid var(--ink); border-radius:6px; margin-bottom:14px; box-shadow:4px 4px 0 var(--ink);}
+.faq details{background:#fff; border:1px solid var(--edge); border-radius:12px; margin-bottom:14px; box-shadow:var(--soft);}
 .faq summary{
   list-style:none; cursor:pointer; padding:18px 54px 18px 22px; position:relative;
   font-family:'Zilla Slab',serif; font-weight:700; font-size:22px; line-height:1.25; color:var(--ink);
@@ -313,7 +316,7 @@ p{margin:0 0 1em;}
 .contact-list a, .contact-list strong{font-weight:700; color:var(--ink); text-decoration:none; font-size:20px;}
 .contact-list a:hover{text-decoration:underline;}
 
-.form-card{background:var(--white); border:2px solid var(--ink); border-radius:6px; padding:34px; box-shadow:6px 6px 0 var(--ink);}
+.form-card{background:var(--white); border:1px solid var(--edge); border-radius:12px; padding:34px; box-shadow:var(--soft);}
 @media (max-width:560px){ .form-card{padding:24px 18px;} }
 .form-card h3{margin-bottom:6px; font-size:28px;}
 .field{margin-bottom:18px;}
@@ -337,12 +340,11 @@ p{margin:0 0 1em;}
 .form-status.error{background:#FBE5E1; color:#9A3520;}
 
 /* ---------- Podstránky: štítok na obale zošita ---------- */
-.page-head{background:var(--cover); padding:40px 24px 0;}
+.page-head{background:linear-gradient(var(--cover) 0 calc(100% - 110px), transparent calc(100% - 110px)); padding:40px 24px 0;}
 .page-head > .wrap{
-  background:#fff; border-radius:14px 14px 0 0; padding:38px 44px 34px; position:relative;
+  background:#fff; border-radius:16px; padding:38px 44px 34px; position:relative; box-shadow:var(--soft-lg);
   max-width:calc(var(--maxw) - 48px);
 }
-.page-head > .wrap::before{content:""; position:absolute; inset:10px 10px 0; border:2px solid var(--cover); border-bottom:0; border-radius:8px 8px 0 0; pointer-events:none;}
 .page-head h1{margin-bottom:12px;}
 .page-head .lede{font-size:21px; color:var(--muted); max-width:38em;}
 .page-head .note{position:relative;}
@@ -361,8 +363,8 @@ p{margin:0 0 1em;}
 .note a{color:var(--ink); font-weight:700;}
 .note p:last-child{margin:0;}
 
-.card{background:var(--white); border:2px solid var(--ink); border-radius:6px; padding:36px; margin-bottom:34px; box-shadow:6px 6px 0 var(--ink);}
-@media (max-width:560px){ .card{padding:24px 18px; box-shadow:4px 4px 0 var(--ink);} }
+.card{background:var(--white); border:1px solid var(--edge); border-radius:12px; padding:36px; margin-bottom:34px; box-shadow:var(--soft);}
+@media (max-width:560px){ .card{padding:24px 18px; box-shadow:var(--soft);} }
 .card > h2{font-size:clamp(28px,3.2vw,36px);}
 
 /* Detail kurzu */
@@ -376,19 +378,19 @@ p{margin:0 0 1em;}
 .two-col h3{font-family:'Kalam',cursive; font-size:25px; font-weight:700; color:var(--blue); margin-bottom:6px;}
 .plain-list{margin:0 0 18px; padding-left:22px; color:var(--muted); font-size:18px;}
 .plain-list li{margin-bottom:6px;}
-.outcomes{display:grid; grid-template-columns:repeat(3,1fr); border:2px solid var(--ink); border-radius:6px; margin-top:12px; background:#fff;}
-.outcomes div{padding:16px 18px; border-left:1.5px solid var(--ink);}
+.outcomes{display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--edge); border-radius:6px; margin-top:12px; background:#fff;}
+.outcomes div{padding:16px 18px; border-left:1px solid var(--edge);}
 .outcomes div:first-child{border-left:0;}
 .outcomes .lbl{display:block; font-family:'Kalam',cursive; font-size:21px; font-weight:700; color:var(--red); margin-bottom:2px;}
 .outcomes p{margin:0; font-size:17px;}
 @media (max-width:760px){
   .outcomes{grid-template-columns:1fr;}
-  .outcomes div{border-left:0; border-top:1.5px solid var(--ink);}
+  .outcomes div{border-left:0; border-top:1px solid var(--edge);}
   .outcomes div:first-child{border-top:0;}
 }
 .small-note{font-size:16px; color:var(--muted); margin-top:20px;}
 .modules{margin-top:8px;}
-.modules details{border:2px solid var(--ink); border-radius:6px; margin-bottom:10px; background:var(--paper);}
+.modules details{border:1px solid var(--edge); border-radius:6px; margin-bottom:10px; background:var(--paper);}
 .modules summary{list-style:none; cursor:pointer; padding:14px 18px; display:flex; align-items:center; gap:14px; font-family:'Zilla Slab',serif; font-weight:700; font-size:20px;}
 .modules summary::-webkit-details-marker{display:none;}
 .modules .num{font:700 30px/1 'Kalam',cursive; color:var(--blue); width:28px; flex-shrink:0; text-align:center;}
@@ -398,7 +400,7 @@ p{margin:0 0 1em;}
 
 /* Kroky spolupráce */
 .steps{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; counter-reset:s;}
-.steps li{counter-increment:s; background:#fff; border:2px solid var(--ink); border-radius:6px; padding:22px 20px; box-shadow:5px 5px 0 var(--ink);}
+.steps li{counter-increment:s; background:#fff; border:1px solid var(--edge); border-radius:12px; padding:22px 20px; box-shadow:var(--soft);}
 .steps li::before{content:counter(s); display:block; font:700 44px/1 'Kalam',cursive; color:var(--blue); margin-bottom:8px;}
 .steps h3{font-size:22px;}
 .steps p{color:var(--muted); font-size:17px; margin:0;}
@@ -406,7 +408,7 @@ p{margin:0 0 1em;}
 @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
 
 .place-list{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:10px;}
-.place-list li{background:#fff; border:2px solid var(--ink); padding:8px 14px; border-radius:6px; font-weight:700; font-size:17px;}
+.place-list li{background:#fff; border:1px solid var(--edge); padding:8px 14px; border-radius:6px; font-weight:700; font-size:17px;}
 
 /* Galéria */
 .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
@@ -436,7 +438,7 @@ p{margin:0 0 1em;}
 .qr img{max-width:260px; margin:10px auto 18px; border:2px solid var(--ink); border-radius:6px; padding:10px; background:#fff;}
 
 /* Rezervácia */
-.booking-frame{background:var(--white); border:2px solid var(--ink); border-radius:6px; overflow:hidden; box-shadow:6px 6px 0 var(--ink);}
+.booking-frame{background:var(--white); border:1px solid var(--edge); border-radius:12px; overflow:hidden; box-shadow:var(--soft);}
 .booking-frame iframe{display:block; width:100%; height:1300px; border:0;}
 
 /* Text dokumentu (ochrana údajov) */
@@ -453,7 +455,7 @@ p{margin:0 0 1em;}
 .footer-grid h3{font-family:'Kalam',cursive; color:var(--sun); font-size:24px; font-weight:700; margin-bottom:10px;}
 .footer-grid ul{list-style:none; padding:0; margin:0;}
 .footer-grid li{margin-bottom:8px;}
-.footer-logo{background:#fff; display:inline-block; padding:10px 14px; border-radius:8px; margin-bottom:16px;}
+.footer-logo{display:inline-block; margin-bottom:16px;}
 .footer-logo img{height:32px; width:auto;}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.18); margin-top:44px; padding-top:20px; font-size:15px; color:#A9C6BA; display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between;}
 @media (max-width:900px){ .footer-grid{grid-template-columns:1fr 1fr;} }
@@ -480,7 +482,7 @@ p{margin:0 0 1em;}
 /* ---------- Vysvedčenie projektu ---------- */
 .intro-small{max-width:46em; font-size:20px; margin:0 0 36px;}
 .report-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
-.report{background:#FFFDF6; border:2px solid var(--cover); border-radius:6px; padding:30px 32px; box-shadow:8px 8px 0 var(--cover); transform:rotate(-1deg);}
+.report{background:#FFFDF6; border:2px solid var(--cover); border-radius:6px; padding:30px 32px; box-shadow:var(--soft-lg); transform:rotate(-1deg);}
 .report-head{display:flex; justify-content:space-between; align-items:baseline; border-bottom:3px double var(--cover); padding-bottom:10px; margin-bottom:6px;}
 .report-head small{font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--cover); font-size:15px;}
 .report-head .hand{color:var(--blue); font-size:22px;}
@@ -522,7 +524,7 @@ p{margin:0 0 1em;}
 
 /* ---------- Rezervačný kalendár ---------- */
 .booking{display:grid; grid-template-columns:minmax(300px,420px) 1fr; gap:36px; align-items:start;}
-.bk-cal{background:#fff; border:2px solid var(--ink); border-radius:6px; padding:22px; box-shadow:6px 6px 0 var(--ink);}
+.bk-cal{background:#fff; border:1px solid var(--edge); border-radius:12px; padding:22px; box-shadow:var(--soft);}
 .bk-cal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;}
 .bk-month{margin:0; font-size:26px; text-transform:capitalize;}
 .bk-nav{width:46px; height:46px; border:2px solid var(--ink); border-radius:6px; background:#fff; font-size:26px; line-height:1; cursor:pointer; color:var(--ink);}
@@ -573,7 +575,7 @@ button.bk-day{cursor:pointer; font-weight:700;}
   .bk-cal{max-width:460px;}
 }
 @media (max-width:560px){
-  .bk-cal{padding:14px; box-shadow:4px 4px 0 var(--ink);}
+  .bk-cal{padding:14px; box-shadow:var(--soft);}
   .bk-grid{gap:4px;}
   .bk-day{font-size:16px;}
   .bk-term{flex-direction:column; align-items:stretch;}
@@ -583,7 +585,7 @@ button.bk-day{cursor:pointer; font-weight:700;}
 
 /* ---------- Ponuka workshopov (kartotéka) ---------- */
 .wgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:30px;}
-.wcard{background:#fff; border:2px solid var(--ink); border-radius:6px; padding:26px 28px 22px; box-shadow:5px 5px 0 var(--ink); position:relative; background-image:linear-gradient(#fff 0 64px, transparent 64px), repeating-linear-gradient(#fff 0 31px, var(--lines) 31px 32px);}
+.wcard{background:#fff; border:1px solid var(--edge); border-radius:12px; padding:26px 28px 22px; box-shadow:var(--soft); position:relative; background-image:linear-gradient(#fff 0 64px, transparent 64px), repeating-linear-gradient(#fff 0 31px, var(--lines) 31px 32px);}
 .wcard::before{content:""; position:absolute; top:64px; left:0; right:0; border-top:2px solid var(--margin);}
 .wmeta{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; font-size:15px; font-weight:700;}
 .wmeta span{background:var(--paper); border:1px solid var(--lines); border-radius:20px; padding:3px 12px;}

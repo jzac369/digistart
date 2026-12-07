@@ -29,7 +29,7 @@ def header(current):
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="index.html" aria-label="DigiStart.sk – úvodná stránka">
-      <img src="assets/img/logo.webp" alt="DigiStart.sk – Akadémia digitálneho vzdelávania" width="646" height="118">
+      <img src="assets/img/logo-white.webp" alt="DigiStart.sk – Akadémia digitálneho vzdelávania" width="646" height="118">
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Hlavné menu">
 {chr(10).join(links)}
@@ -49,7 +49,7 @@ FOOTER = '''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="footer-logo" href="index.html"><img src="assets/img/logo.webp" alt="DigiStart.sk" width="646" height="118" loading="lazy"></a>
+        <a class="footer-logo" href="index.html"><img src="assets/img/logo-white.webp" alt="DigiStart.sk" width="646" height="118" loading="lazy"></a>
         <p>Škola digitálnych zručností pre seniorov a začiatočníkov. Bez známok a bez stresu. Piešťany, Nitra a okolie.</p>
       </div>
       <div>

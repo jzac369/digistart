@@ -96,7 +96,7 @@ p{margin:0 0 1em;}
   .brand{margin-right:auto;}
   .brand img{height:28px;}
 }
-@media (max-width:420px){ .brand img{height:22px;} .brand{padding:6px 9px;} }
+@media (max-width:420px){ .brand img{height:27px;} .brand{padding:4px 0;} }
 
 /* ---------- Tlačidlá ---------- */
 .btn{

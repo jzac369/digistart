@@ -89,7 +89,7 @@ FOOTER = '''<footer class="site-footer">
 
 <div class="call-bar">
   <a class="btn btn-ghost" href="tel:+421951516615">Zavolať</a>
-  <a class="btn btn-primary" href="rezervacia.html">Rezervovať</a>
+  <a class="btn btn-primary" href="rezervacia.html">Rezervovať termín</a>
 </div>'''
 
 def page(name):
@@ -130,6 +130,7 @@ def page(name):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&text=0123456789&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v={ver('assets/css/site.css')}">
 {extra_head}
 </head>

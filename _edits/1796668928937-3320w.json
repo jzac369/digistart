@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "created": "2026-12-07T18:42:08.937Z",
+ "edits": [
+  {
+   "e": "index:147",
+   "old": "<span class=\"hand\">Ozvem sa vám ja.</span><br>Jaroslav Zachar, lektor",
+   "new": "<span class=\"hand\">Ozveme sa vám.</span><br>Jaroslav Zachar, lektor"
+  }
+ ]
+}

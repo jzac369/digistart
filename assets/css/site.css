@@ -104,6 +104,7 @@ p{margin:0 0 1em;}
   .site-header .wrap{padding:0 16px;} .header-row{gap:8px;}
   .brand{gap:8px;} .brand-icon{height:36px;} .brand-word{height:20px;} .brand-tag{font-size:11px;}
   .menu-label{display:none;} .menu-toggle{padding:9px 11px;}
+  .header-phone{display:none;} /* telefón je v spodnej lište Zavolať */
 }
 
 /* ---------- Tlačidlá ---------- */
@@ -247,7 +248,7 @@ p{margin:0 0 1em;}
 .timetable td:last-child{white-space:nowrap;}
 .timetable td a{font-weight:700; color:var(--red);}
 .timetable tr.star td:first-child small::before{content:"★ "; color:#E0A800;}
-@media (max-width:760px){
+@media (max-width:900px){
   .timetable, .timetable tbody, .timetable tr, .timetable td{display:block; width:100%;}
   .timetable thead{display:none;}
   .timetable{border:0; box-shadow:none; background:none;}
@@ -382,7 +383,7 @@ p{margin:0 0 1em;}
 .facts li{background:var(--desk); color:var(--ink); font-weight:700; font-size:16px; padding:6px 12px; border-radius:6px; border:1.5px solid var(--line);}
 .goal{background:linear-gradient(transparent 0, transparent); border-left:4px solid var(--sun); padding:4px 0 4px 18px; margin:0 0 26px;}
 .two-col{display:grid; grid-template-columns:1fr 1fr; gap:36px;}
-@media (max-width:760px){ .two-col{grid-template-columns:1fr; gap:10px;} }
+@media (max-width:900px){ .two-col{grid-template-columns:1fr; gap:10px;} }
 .two-col h3{font-family:'Kalam',cursive; font-size:25px; font-weight:700; color:var(--blue); margin-bottom:6px;}
 .plain-list{margin:0 0 18px; padding-left:22px; color:var(--muted); font-size:18px;}
 .plain-list li{margin-bottom:6px;}
@@ -391,7 +392,7 @@ p{margin:0 0 1em;}
 .outcomes div:first-child{border-left:0;}
 .outcomes .lbl{display:block; font-family:'Kalam',cursive; font-size:21px; font-weight:700; color:var(--red); margin-bottom:2px;}
 .outcomes p{margin:0; font-size:17px;}
-@media (max-width:760px){
+@media (max-width:900px){
   .outcomes{grid-template-columns:1fr;}
   .outcomes div{border-left:0; border-top:1px solid var(--edge);}
   .outcomes div:first-child{border-top:0;}
@@ -658,3 +659,4 @@ button.bk-day{cursor:pointer; font-weight:700;}
   .vs td{font-size:16px;} .vs td.hand{font-size:21px; white-space:nowrap;}
   .vs .grade{width:88px; height:88px;} .vs .grade b{font-size:40px;} .vs .grade span{font-size:14px;}
 }
+@media (max-width:700px){ .teacher-grid .polaroid.portrait{max-width:200px; padding:8px 8px 36px;} .teacher-grid .polaroid.portrait figcaption{font-size:15px; white-space:nowrap; bottom:7px;} }

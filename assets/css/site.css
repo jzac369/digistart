@@ -660,3 +660,14 @@ button.bk-day{cursor:pointer; font-weight:700;}
   .vs .grade{width:88px; height:88px;} .vs .grade b{font-size:40px;} .vs .grade span{font-size:14px;}
 }
 @media (max-width:700px){ .teacher-grid .polaroid.portrait{max-width:200px; padding:8px 8px 36px;} .teacher-grid .polaroid.portrait figcaption{font-size:15px; white-space:nowrap; bottom:7px;} }
+
+/* Mobil: kompaktnejšie zobrazenie (o 15 % menšie, menšie nadpisy a medzery) */
+@media (max-width:700px){
+  html{zoom:.85;}
+  h1{font-size:34px !important;}
+  h2{font-size:26px !important;}
+  .section{padding:42px 0 !important;}
+  .cover{padding:18px 0 26px !important;}
+  .page-body{padding-top:30px !important;}
+  .card{padding:20px 16px !important; margin-bottom:22px !important;}
+}

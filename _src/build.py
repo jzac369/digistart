@@ -59,6 +59,7 @@ FOOTER = '''<footer class="site-footer">
           <li><a href="rezervacia.html">Rezervácia termínu</a></li>
           <li><a href="spolupraca.html">Pre organizácie</a></li>
           <li><a href="faq.html">Časté otázky</a></li>
+          <li><a href="https://kurzy.digistart.sk/" class="footer-small">Online kurz: kurzy.digistart.sk</a></li>
         </ul>
       </div>
       <div>
@@ -94,7 +95,7 @@ FOOTER = '''<footer class="site-footer">
 def page(name):
     raw = open(os.path.join(SRC, 'pages', name), encoding='utf-8').read()
     meta, body = raw.split('\n---\n', 1)
-    for key in ('PARTNERS', 'GALLERY_HOME', 'GALLERY', 'LIGHTBOX', 'TESTIMONIALS'):
+    for key in ('PARTNERS', 'GALLERY_HOME', 'GALLERY', 'LIGHTBOX', 'TESTIMONIALS', 'WORKSHOPS'):
         if f'<!--{key}-->' in body:
             part = open(os.path.join(SRC, 'partials', key.lower() + '.html'), encoding='utf-8').read()
             body = body.replace(f'<!--{key}-->', part.rstrip())

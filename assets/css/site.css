@@ -167,8 +167,8 @@ p{margin:0 0 1em;}
 
 /* ---------- Partneri ---------- */
 .partners{padding:40px 0; background:var(--white); border-bottom:1px solid var(--line);}
-.partners h2{font-family:'Kalam',cursive; font-size:28px; font-weight:700; color:var(--blue); margin:0 0 22px;}
-.partner-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:28px; align-items:start;}
+.partners h2{text-align:center; font-family:'Kalam',cursive; font-size:28px; font-weight:700; color:var(--blue); margin:0 0 22px;}
+.partner-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,1fr); gap:28px; align-items:start;}
 .partner-list li{display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px;}
 .partner-logo{height:60px; display:flex; align-items:center; justify-content:center;}
 .partner-logo img{max-height:60px; max-width:150px; width:auto;}
@@ -576,3 +576,23 @@ button.bk-day{cursor:pointer; font-weight:700;}
   .bk-act{flex-direction:row; justify-content:space-between; align-items:center; text-align:left;}
   .bk-empty-note{transform:none; padding:20px;}
 }
+
+/* ---------- Ponuka workshopov (kartotéka) ---------- */
+.wgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:30px;}
+.wcard{background:#fff; border:2px solid var(--ink); border-radius:6px; padding:26px 28px 22px; box-shadow:5px 5px 0 var(--ink); position:relative; background-image:linear-gradient(#fff 0 64px, transparent 64px), repeating-linear-gradient(#fff 0 31px, var(--lines) 31px 32px);}
+.wcard::before{content:""; position:absolute; top:64px; left:0; right:0; border-top:2px solid var(--margin);}
+.wmeta{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; font-size:15px; font-weight:700;}
+.wmeta span{background:var(--paper); border:1px solid var(--lines); border-radius:20px; padding:3px 12px;}
+.wmeta span:first-child{background:var(--sun); border-color:var(--sun);}
+.wcard h3{font-size:25px; margin:0;}
+.wtag{display:inline-block; font-family:'Atkinson Hyperlegible',sans-serif; font-size:14px; letter-spacing:.08em; vertical-align:4px; padding:2px 8px; border-radius:4px; background:var(--cover); color:#fff;}
+.wsub{color:var(--blue); font-size:21px; margin:2px 0 10px;}
+.wcard p:last-child{margin-bottom:0; line-height:32px;}
+.wcard-more{background:var(--paper); border-style:dashed; box-shadow:none; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;}
+.wcard-more::before{display:none;}
+.wcard-more h3{color:var(--red); font-size:28px; margin-bottom:6px;}
+.wcard-more p{line-height:1.6 !important; margin-bottom:16px !important;}
+@media (max-width:860px){ .wgrid{grid-template-columns:1fr;} .wcard{padding:22px 20px 18px;} }
+.online-aside{max-width:46em; margin:10px 0 40px; padding:14px 18px; border-left:4px solid var(--lines); color:var(--muted); font-size:17px;}
+.footer-small{font-size:15px; opacity:.85;}
+.partners-more{text-align:center; margin:14px 0 0; color:var(--muted); font-size:16px;}

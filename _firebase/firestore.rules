@@ -3,11 +3,11 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // Správca: účet vytvorený vo Firebase Authentication s týmto e-mailom
-    function isAdmin() {
+    function dsAdmin() {
       return request.auth != null && request.auth.token.email == 'info@digistart.sk';
     }
 
-    function validBooking(d) {
+    function dsValidBooking(d) {
       return d.keys().hasOnly(['terminId', 'nazov', 'datum', 'meno', 'telefon', 'email', 'pocet', 'poznamka', 'vytvorene'])
         && d.terminId is string
         && d.meno is string && d.meno.size() >= 2 && d.meno.size() <= 90
@@ -22,10 +22,10 @@ service cloud.firestore {
     // a to iba spolu s vytvorením zodpovedajúcej rezervácie a nie nad kapacitu.
     match /terminy/{termId} {
       allow read: if true;
-      allow create, delete: if isAdmin();
-      allow update: if isAdmin() || publicBooking(termId);
+      allow create, delete: if dsAdmin();
+      allow update: if dsAdmin() || dsPublicBooking(termId);
 
-      function publicBooking(termId) {
+      function dsPublicBooking(termId) {
         let next = request.resource.data;
         let b = getAfter(/databases/$(database)/documents/rezervacie/$(next.lastBooking)).data;
         return next.diff(resource.data).affectedKeys().hasOnly(['obsadene', 'lastBooking'])
@@ -39,8 +39,8 @@ service cloud.firestore {
 
     // Rezervácie: verejnosť ich smie len vytvoriť (spolu s úpravou termínu), čítať ich smie len správca.
     match /rezervacie/{bookingId} {
-      allow read, update, delete: if isAdmin();
-      allow create: if validBooking(request.resource.data)
+      allow read, update, delete: if dsAdmin();
+      allow create: if dsValidBooking(request.resource.data)
         && getAfter(/databases/$(database)/documents/terminy/$(request.resource.data.terminId)).data.lastBooking == bookingId
         && get(/databases/$(database)/documents/terminy/$(request.resource.data.terminId)).data.aktivny == true;
     }

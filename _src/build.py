@@ -10,7 +10,8 @@ SITE = 'https://digistart.sk/'
 
 def ver(rel):
     # krátky odtlačok obsahu, aby prehliadač po zmene načítal novú verziu súboru
-    return hashlib.md5(open(os.path.join(OUT, rel), 'rb').read()).hexdigest()[:8]
+    data = open(os.path.join(OUT, rel), 'rb').read().replace(b'\r\n', b'\n')
+    return hashlib.md5(data).hexdigest()[:8]
 
 NAV = [
     ('kurzy.html', 'Kurzy'),

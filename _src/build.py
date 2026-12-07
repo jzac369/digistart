@@ -31,7 +31,7 @@ def header(current):
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="index.html" aria-label="DigiStart.sk – úvodná stránka">
-      <img src="assets/img/logo-white.webp" alt="DigiStart.sk – Akadémia digitálneho vzdelávania" width="646" height="118">
+      <img class="brand-icon" src="assets/img/logo-icon-white.webp" alt="" width="111" height="108"><span class="brand-text"><img class="brand-word" src="assets/img/logo-word-white.webp" alt="DigiStart.sk" width="490" height="59"><span class="brand-tag">Akadémia digitálneho vzdelávania</span></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Hlavné menu">
 {chr(10).join(links)}
@@ -40,9 +40,9 @@ def header(current):
       <a class="header-phone" href="tel:+421951516615" aria-label="Zavolať 0951 516 615">{PHONE_ICON}<span>0951 516 615</span></a>
       <a class="btn btn-primary btn-small" href="rezervacia.html">Rezervovať termín</a>
     </div>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="mainNav">
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      Menu
+      <span class="menu-label">Menu</span>
     </button>
   </div>
 </header>'''
@@ -51,7 +51,7 @@ FOOTER = '''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="footer-logo" href="index.html"><img src="assets/img/logo-white.webp" alt="DigiStart.sk" width="646" height="118" loading="lazy"></a>
+        <a class="brand footer-logo" href="index.html"><img class="brand-icon" src="assets/img/logo-icon-white.webp" loading="lazy" alt="" width="111" height="108"><span class="brand-text"><img class="brand-word" src="assets/img/logo-word-white.webp" loading="lazy" alt="DigiStart.sk" width="490" height="59"><span class="brand-tag">Akadémia digitálneho vzdelávania</span></span></a>
         <p>Škola digitálnych zručností pre seniorov a začiatočníkov. Bez známok a bez stresu. Piešťany, Nitra a okolie.</p>
       </div>
       <div>

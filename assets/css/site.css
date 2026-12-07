@@ -66,8 +66,12 @@ p{margin:0 0 1em;}
 .site-header{position:sticky; top:0; z-index:50; background:var(--cover); color:#fff; transition:box-shadow .2s;}
 .site-header.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.18);}
 .header-row{display:flex; align-items:center; gap:22px; min-height:78px;}
-.brand{display:block; padding:4px 0;}
-.brand img{height:36px; width:auto;}
+.brand{display:flex; align-items:center; gap:10px; padding:4px 0; color:#fff; text-decoration:none;}
+.brand:hover{color:#fff;}
+.brand-icon{height:48px; width:auto; display:block;}
+.brand-text{display:flex; flex-direction:column; gap:4px;}
+.brand-word{height:25px; width:auto; display:block;}
+.brand-tag{font:700 13px/1.1 'Atkinson Hyperlegible', sans-serif; color:#fff; white-space:nowrap; letter-spacing:.01em;}
 .main-nav{display:flex; gap:2px; margin-left:auto;}
 .main-nav a{color:#fff; text-decoration:none; font-weight:700; font-size:17px; padding:8px 10px; border-radius:8px; white-space:nowrap;}
 .main-nav a:hover{background:rgba(255,255,255,.12); color:#fff;}
@@ -94,9 +98,13 @@ p{margin:0 0 1em;}
   .header-actions{order:2;}
   .menu-toggle{order:3; margin-left:0;}
   .brand{margin-right:auto;}
-  .brand img{height:28px;}
+  .brand-icon{height:40px;} .brand-word{height:21px;} .brand-tag{font-size:12px;}
 }
-@media (max-width:420px){ .brand img{height:27px;} .brand{padding:4px 0;} }
+@media (max-width:420px){
+  .site-header .wrap{padding:0 16px;} .header-row{gap:8px;}
+  .brand{gap:8px;} .brand-icon{height:36px;} .brand-word{height:20px;} .brand-tag{font-size:11px;}
+  .menu-label{display:none;} .menu-toggle{padding:9px 11px;}
+}
 
 /* ---------- Tlačidlá ---------- */
 .btn{
@@ -455,8 +463,8 @@ p{margin:0 0 1em;}
 .footer-grid h3{font-family:'Kalam',cursive; color:var(--sun); font-size:24px; font-weight:700; margin-bottom:10px;}
 .footer-grid ul{list-style:none; padding:0; margin:0;}
 .footer-grid li{margin-bottom:8px;}
-.footer-logo{display:inline-block; margin-bottom:16px;}
-.footer-logo img{height:32px; width:auto;}
+.footer-logo{display:inline-flex; margin-bottom:16px;}
+.footer-logo:hover{text-decoration:none;}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.18); margin-top:44px; padding-top:20px; font-size:15px; color:#A9C6BA; display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between;}
 @media (max-width:900px){ .footer-grid{grid-template-columns:1fr 1fr;} }
 @media (max-width:560px){ .footer-grid{grid-template-columns:1fr; gap:28px;} }
@@ -627,3 +635,26 @@ button.bk-day{cursor:pointer; font-weight:700;}
 
 /* Na počítači celá stránka o 12 % menšia (pri 100 % zobrazení prehliadača) */
 @media (min-width:1024px){ html{zoom:.88;} }
+
+/* Úvod: vysvedčenie namiesto fotky */
+.cover-grid:has(.vs){align-items:center;}
+.vs{position:relative; background:#FFFDF6; color:var(--ink); border-radius:6px; padding:30px 34px 26px; box-shadow:0 26px 50px rgba(0,0,0,.3); transform:rotate(2deg); border:8px double #D9CFAE; max-width:520px; justify-self:center; width:100%;}
+.vs-head{text-align:center; margin-bottom:14px;}
+.vs-head small{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);}
+.vs-head h2{font:700 40px 'Zilla Slab',serif; margin:4px 0 2px; letter-spacing:.06em; color:var(--ink);}
+.vs-head span{font-size:15px; color:var(--muted);}
+.vs-head .hand{color:var(--blue); font-size:21px; font-style:normal;}
+.vs table{width:100%; border-collapse:collapse;}
+.vs td{padding:8px 4px; border-bottom:1px dotted #bfb59a; font-size:17px; color:var(--ink);}
+.vs td.hand{text-align:right; font-size:24px; color:var(--blue);}
+.vs s{color:var(--red);}
+.vs-sig{display:flex; justify-content:space-between; align-items:flex-end; margin-top:16px; font-size:13px; color:var(--muted);}
+.vs-sig i{font-size:24px; color:var(--blue); font-style:normal;}
+.vs .grade{position:relative; top:auto; right:auto; width:104px; height:104px; transform:rotate(-12deg);}
+.vs .grade b{font-size:48px;} .vs .grade span{font-size:16px;}
+@media (max-width:900px){
+  .vs{margin:30px auto 0; transform:rotate(1deg); padding:24px 20px 20px;}
+  .vs-head h2{font-size:32px;}
+  .vs td{font-size:16px;} .vs td.hand{font-size:21px; white-space:nowrap;}
+  .vs .grade{width:88px; height:88px;} .vs .grade b{font-size:40px;} .vs .grade span{font-size:14px;}
+}

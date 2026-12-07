@@ -94,7 +94,7 @@ FOOTER = '''<footer class="site-footer">
 def page(name):
     raw = open(os.path.join(SRC, 'pages', name), encoding='utf-8').read()
     meta, body = raw.split('\n---\n', 1)
-    for key in ('PARTNERS', 'GALLERY'):
+    for key in ('PARTNERS', 'GALLERY_HOME', 'GALLERY', 'LIGHTBOX', 'TESTIMONIALS'):
         if f'<!--{key}-->' in body:
             part = open(os.path.join(SRC, 'partials', key.lower() + '.html'), encoding='utf-8').read()
             body = body.replace(f'<!--{key}-->', part.rstrip())
@@ -104,6 +104,7 @@ def page(name):
     desc = m['description']
     og_img = SITE + 'assets/img/og-image.jpg'
     extra_head = m.get('head', '')
+    page_script = ''.join(f'\n<script type="module" src="{sc}?v={ver(sc)}"></script>' for sc in m.get('script', '').split() if sc)
     return f'''<!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -140,7 +141,7 @@ def page(name):
 
 {FOOTER}
 
-<script src="assets/js/site.js?v={ver('assets/js/site.js')}" defer></script>
+<script src="assets/js/site.js?v={ver('assets/js/site.js')}" defer></script>{page_script}
 </body>
 </html>
 '''

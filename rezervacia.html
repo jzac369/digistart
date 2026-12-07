@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rezervácia termínu kurzu | DigiStart.sk</title>
-<meta name="description" content="Rezervujte si termín kurzu DigiStart online. Vyberte voľný termín v kalendári a vyplňte meno a kontakt. Potvrdenie pošleme e-mailom alebo telefonicky.">
+<title>Rezervácia termínu workshopu | DigiStart.sk</title>
+<meta name="description" content="Vyberte si voľný termín workshopu DigiStart v kalendári a rezervujte si miesto. Stačí meno a telefón, termín vám potvrdíme.">
 <link rel="canonical" href="https://digistart.sk/rezervacia.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sk_SK">
 <meta property="og:site_name" content="DigiStart.sk">
-<meta property="og:title" content="Rezervácia termínu kurzu | DigiStart.sk">
-<meta property="og:description" content="Rezervujte si termín kurzu DigiStart online. Vyberte voľný termín v kalendári a vyplňte meno a kontakt. Potvrdenie pošleme e-mailom alebo telefonicky.">
+<meta property="og:title" content="Rezervácia termínu workshopu | DigiStart.sk">
+<meta property="og:description" content="Vyberte si voľný termín workshopu DigiStart v kalendári a rezervujte si miesto. Stačí meno a telefón, termín vám potvrdíme.">
 <meta property="og:url" content="https://digistart.sk/rezervacia.html">
 <meta property="og:image" content="https://digistart.sk/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&family=Zilla+Slab:wght@600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=a66ee1c3">
+<link rel="stylesheet" href="assets/css/site.css?v=a2cde774">
 
 </head>
 <body>
@@ -55,19 +55,39 @@
   <div class="wrap">
     <p class="breadcrumb"><a href="index.html">Úvod</a> / Rezervácia</p>
     <h1>Rezervácia termínu</h1>
-    <p class="lede">Vyberte si v kalendári voľný termín a vyplňte meno a kontakt. Rezerváciu vám potvrdíme e-mailom alebo telefonicky.</p>
-    <p class="note" style="margin-top:24px;">Radšej telefonicky? Zavolajte na <a href="tel:+421951516615"><strong>0951 516 615</strong></a> a termín vám zapíšeme.</p>
+    <p class="lede">V kalendári sú vyznačené dni s vypísaným workshopom. Kliknite na deň alebo vyberte termín zo zoznamu. Stačí meno a telefón.</p>
+    <p class="note" style="margin-top:24px;">Radšej telefonicky? Zavolajte na <a href="tel:+421951516615"><strong>0951 516 615</strong></a> a miesto vám zapíšeme.</p>
   </div>
 </div>
 
 <div class="page-body">
   <div class="wrap">
-    <div class="booking-frame">
-      <iframe src="https://booqme.sk/sk/rezervacia/avs" allow="payment" title="Rezervačný formulár DigiStart" loading="lazy"></iframe>
+    <div class="booking" id="booking">
+      <div class="bk-cal" aria-label="Kalendár termínov"></div>
+      <div class="bk-side">
+        <noscript><p>Kalendár potrebuje zapnutý JavaScript. Termín vám zapíšeme aj telefonicky na 0951 516 615.</p></noscript>
+      </div>
     </div>
-    <div class="two-col" style="margin-top:32px;">
-      <p class="note">Nevidíte v kalendári voľný termín? Kurzy môžu byť práve obsadené. Nové termíny zverejňujeme na <a href="https://www.facebook.com/profile.php?id=61587481792657" target="_blank" rel="noopener">Facebooku</a>.</p>
-      <p class="note">Nevyhovuje vám žiadny termín? Napíšte na <a href="mailto:info@digistart.sk">info@digistart.sk</a> alebo zavolajte a dohodneme sa.</p>
+
+    <aside class="bk-empty-note" id="bk-empty">
+      <h2 class="hand">Nevidíte voľný termín?</h2>
+      <p>Ak v kalendári nie sú žiadne voľné miesta ani termíny, môže to znamenať dve veci: nové workshopy práve pripravujeme, alebo sú všetky miesta obsadené. Nové termíny vypisujeme priebežne a dávame o nich vedieť aj na <a href="https://www.facebook.com/profile.php?id=61587481792657" target="_blank" rel="noopener">Facebooku</a>.</p>
+      <p>Chcete, aby sme vám dali vedieť? Zavolajte na <a href="tel:+421951516615">0951 516 615</a> alebo napíšte na <a href="mailto:info@digistart.sk">info@digistart.sk</a>. Termín pre vašu skupinu alebo organizáciu dohodneme aj mimo kalendára.</p>
+    </aside>
+
+    <div class="two-col" style="margin-top:40px;">
+      <div class="card">
+        <h2>Ako rezervácia prebieha</h2>
+        <ol class="bk-steps">
+          <li>Vyberiete termín a vyplníte meno a telefón.</li>
+          <li>Miesto sa vám hneď podrží.</li>
+          <li>Do dvoch pracovných dní vám zavoláme a termín potvrdíme.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>Zrušenie</h2>
+        <p>Ak nemôžete prísť, dajte nám vedieť čo najskôr, aby miesto mohol dostať niekto iný. Pri platených kurzoch platia <a href="faq.html">storno podmienky</a>.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -119,6 +139,7 @@
   <a class="btn btn-primary" href="rezervacia.html">Rezervovať</a>
 </div>
 
-<script src="assets/js/site.js?v=40255243" defer></script>
+<script src="assets/js/site.js?v=900b20ee" defer></script>
+<script type="module" src="assets/js/booking.js?v=001122d9"></script>
 </body>
 </html>

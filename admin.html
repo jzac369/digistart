@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Správa termínov | DigiStart</title>
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:var(--desk);}
+  .adm{max-width:1100px; margin:0 auto; padding:30px 20px 80px;}
+  .adm-head{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px;}
+  .adm-head img{height:44px; width:auto;}
+  .adm .card{box-shadow:4px 4px 0 var(--ink); padding:26px;}
+  .adm h1{font-size:34px; margin:0;}
+  .adm h2{font-size:26px; margin:0 0 16px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .grid3 .wide{grid-column:span 3;}
+  .field select{appearance:auto;}
+  table{width:100%; border-collapse:collapse; font-size:16px;}
+  th, td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--lines); vertical-align:top;}
+  th{font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);}
+  .row-actions{display:flex; gap:6px; flex-wrap:wrap;}
+  .mini{font:inherit; font-size:14px; font-weight:700; padding:6px 10px; border:2px solid var(--ink); background:#fff; border-radius:6px; cursor:pointer;}
+  .mini.danger{border-color:var(--red); color:var(--red);}
+  .pill{display:inline-block; font-size:13px; font-weight:700; padding:2px 8px; border-radius:20px; background:#E3F1EA; color:var(--cover-deep);}
+  .pill.off{background:#eee; color:#666;}
+  .bookings td{background:#FFFDF6;}
+  .muted{color:var(--muted);}
+  .msg{margin:12px 0 0; font-weight:700;}
+  [hidden]{display:none !important;}
+  @media (max-width:760px){ .grid3{grid-template-columns:1fr;} .grid3 .wide{grid-column:auto;} table{font-size:15px;} }
+</style>
+</head>
+<body>
+<div class="adm">
+  <div class="adm-head">
+    <a href="index.html"><img src="assets/img/logo.webp" alt="DigiStart.sk" width="646" height="118"></a>
+    <button type="button" class="mini" id="logout" hidden>Odhlásiť</button>
+  </div>
+
+  <div class="card" id="setup" hidden>
+    <h1>Správa termínov</h1>
+    <p>Rezervačný systém ešte nie je prepojený s databázou. Doplňte údaje Firebase do súboru <code>assets/js/booking-config.js</code> (postup je v <code>_firebase/NAVOD.md</code>).</p>
+  </div>
+
+  <div class="card" id="login" hidden>
+    <h1>Prihlásenie</h1>
+    <form id="loginForm" style="max-width:420px; margin-top:16px;">
+      <div class="field"><label for="lg-email">E-mail</label><input id="lg-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="lg-pass">Heslo</label><input id="lg-pass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit">Prihlásiť sa</button>
+      <p class="msg" id="lg-msg" role="status"></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card">
+      <h2>Nový termín</h2>
+      <form id="newTerm">
+        <div class="grid3">
+          <div class="field wide"><label for="t-nazov">Názov workshopu</label><input id="t-nazov" list="nazvy" required maxlength="120"></div>
+          <div class="field"><label for="t-datum">Dátum</label><input id="t-datum" type="date" required></div>
+          <div class="field"><label for="t-cas">Začiatok</label><input id="t-cas" type="time" required value="10:00"></div>
+          <div class="field"><label for="t-trvanie">Trvanie</label><input id="t-trvanie" placeholder="napr. 3 hodiny" maxlength="40"></div>
+          <div class="field wide"><label for="t-miesto">Miesto</label><input id="t-miesto" required maxlength="160" placeholder="napr. Centrum Usmejsa, Kláštorská 471/44, Piešťany"></div>
+          <div class="field"><label for="t-kapacita">Počet miest</label><input id="t-kapacita" type="number" min="1" max="40" value="10" required></div>
+          <div class="field"><label for="t-cena">Cena</label><input id="t-cena" placeholder="napr. 35 € alebo zdarma" maxlength="40"></div>
+          <div class="field"><label for="t-aktivny">Zverejniť hneď</label><select id="t-aktivny"><option value="1">áno</option><option value="0">nie, zatiaľ skryť</option></select></div>
+          <div class="field wide"><label for="t-poznamka">Poznámka pre účastníkov <span class="opt">(nepovinná)</span></label><input id="t-poznamka" maxlength="200" placeholder="napr. Vstup cez dvor, 1. poschodie"></div>
+        </div>
+        <datalist id="nazvy">
+          <option value="Začíname s umelou inteligenciou">
+          <option value="Mobil a tablet bez stresu + bezpečný internet">
+          <option value="Ako sa nenechať oklamať: AI ako pomocník pri finančných rozhodnutiach">
+          <option value="Digitálny klub seniorov">
+        </datalist>
+        <button class="btn btn-primary" type="submit">Pridať termín</button>
+        <p class="msg" id="nt-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <h2 style="margin:0;">Termíny</h2>
+        <label style="font-size:16px;"><input type="checkbox" id="showPast"> zobraziť aj minulé</label>
+      </div>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead><tr><th>Dátum</th><th>Workshop</th><th>Miesta</th><th>Stav</th><th></th></tr></thead>
+          <tbody id="termRows"><tr><td colspan="5" class="muted">Načítavam…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

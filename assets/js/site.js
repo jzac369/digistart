@@ -104,3 +104,35 @@
     });
   }
 })();
+
+// Striedanie hodnotení účastníkov
+(function(){
+  var box = document.querySelector('[data-quotes]');
+  if(!box) return;
+  var slides = Array.prototype.slice.call(box.querySelectorAll('.quote'));
+  var count = box.querySelector('.q-count');
+  var pauseBtn = box.querySelector('.q-pause');
+  var i = 0, timer = null, stopped = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var show = function(n){
+    slides[i].hidden = true;
+    i = (n + slides.length) % slides.length;
+    slides[i].hidden = false;
+    count.textContent = (i + 1) + ' / ' + slides.length;
+  };
+  var start = function(){ if(!reduce && !stopped && !timer) timer = setInterval(function(){ show(i + 1); }, 9000); };
+  var stop = function(){ clearInterval(timer); timer = null; };
+  box.querySelector('.q-prev').addEventListener('click', function(){ show(i - 1); stop(); start(); });
+  box.querySelector('.q-next').addEventListener('click', function(){ show(i + 1); stop(); start(); });
+  pauseBtn.addEventListener('click', function(){
+    stopped = !stopped;
+    pauseBtn.textContent = stopped ? 'Spustiť' : 'Zastaviť';
+    pauseBtn.setAttribute('aria-label', stopped ? 'Spustiť striedanie' : 'Zastaviť striedanie');
+    stopped ? stop() : start();
+  });
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', start);
+  box.addEventListener('focusin', stop);
+  box.addEventListener('focusout', function(e){ if(!box.contains(e.relatedTarget)) start(); });
+  start();
+})();

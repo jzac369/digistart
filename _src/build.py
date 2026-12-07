@@ -1,6 +1,8 @@
 # Skladá stránky webu DigiStart zo spoločnej hlavičky, pätičky a obsahu stránok.
 # Použitie: python build.py <cieľový priečinok webu>
 import sys, os, re, html, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from editable import annotate
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
@@ -95,9 +97,11 @@ FOOTER = '''<footer class="site-footer">
 def page(name):
     raw = open(os.path.join(SRC, 'pages', name), encoding='utf-8').read()
     meta, body = raw.split('\n---\n', 1)
+    body = annotate(body, name[:-5])
     for key in ('PARTNERS', 'GALLERY_HOME', 'GALLERY', 'LIGHTBOX', 'TESTIMONIALS', 'WORKSHOPS'):
         if f'<!--{key}-->' in body:
             part = open(os.path.join(SRC, 'partials', key.lower() + '.html'), encoding='utf-8').read()
+            part = annotate(part, '_' + key.lower())
             body = body.replace(f'<!--{key}-->', part.rstrip())
     m = dict(line.split(': ', 1) for line in meta.strip().splitlines())
     path = '' if name == 'index.html' else name

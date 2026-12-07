@@ -136,3 +136,15 @@
   box.addEventListener('focusout', function(e){ if(!box.contains(e.relatedTarget)) start(); });
   start();
 })();
+
+// Režim úprav textov (stránka.html?upravit) – editor sa načíta len vtedy
+(function(){
+  try{
+    if(/[?&]upravit(=|&|$)/.test(location.search)) sessionStorage.setItem('ds-edit', '1');
+    if(sessionStorage.getItem('ds-edit') !== '1') return;
+  }catch(e){ return; }
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'assets/js/editor.js?v=' + Date.now();
+  document.head.appendChild(s);
+})();

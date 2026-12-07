@@ -625,5 +625,5 @@ button.bk-day{cursor:pointer; font-weight:700;}
 .header-actions .header-phone, .header-actions .btn-small{height:46px; padding:0 16px; font-size:16px; line-height:1; border:0; border-radius:8px; box-sizing:border-box;}
 .header-phone{box-shadow:0 3px 0 #C99A1E;}
 
-/* Na počítači celá stránka o 20 % menšia (pri 100 % zobrazení prehliadača) */
-@media (min-width:1024px){ html{zoom:.8;} }
+/* Na počítači celá stránka o 12 % menšia (pri 100 % zobrazení prehliadača) */
+@media (min-width:1024px){ html{zoom:.88;} }

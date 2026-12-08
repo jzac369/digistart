@@ -516,7 +516,8 @@ p{margin:0 0 1em;}
 .note blockquote{margin:0; font-size:18px; line-height:1.5;}
 .note figcaption{margin-top:8px; font-family:'Kalam',cursive; font-weight:700; color:var(--blue); font-size:20px;}
 .polaroid.portrait img{aspect-ratio:408/498; object-position:50% 30%;}
-.teacher-grid .polaroid.portrait{max-width:380px; justify-self:center;}
+.teacher-grid .polaroid.portrait{width:100%; max-width:285px; justify-self:center;}
+.teacher-grid .polaroid.portrait figcaption{font-size:19px; white-space:nowrap;}
 .course-logo{display:block; width:240px; height:auto; margin:0 0 14px;}
 @media (max-width:860px){
   .report-grid{grid-template-columns:1fr; gap:40px;}

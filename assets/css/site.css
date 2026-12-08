@@ -655,6 +655,7 @@ button.bk-day{cursor:pointer; font-weight:700;}
 
 /* Úvod: vysvedčenie namiesto fotky */
 .cover-grid:has(.vs){align-items:center;}
+.hero-cert{display:block; width:100%; max-width:470px; height:auto; justify-self:center; filter:drop-shadow(0 22px 34px rgba(0,0,0,.32));}
 .vs{position:relative; background:#FFFDF6; color:var(--ink); border-radius:6px; padding:30px 34px 26px; box-shadow:0 26px 50px rgba(0,0,0,.3); transform:rotate(2deg); border:8px double #D9CFAE; max-width:520px; justify-self:center; width:100%;}
 .vs-head{text-align:center; margin-bottom:14px;}
 .vs-head small{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);}

@@ -249,6 +249,10 @@ p{margin:0 0 1em;}
 .timetable td:last-child{white-space:nowrap;}
 .timetable td a{font-weight:700; color:var(--red);}
 .timetable tr.star td:first-child small::before{content:"★ "; color:#E0A800;}
+.timetable td{vertical-align:middle;}
+.tt-name{display:flex; align-items:center; gap:16px;}
+.tt-ico{width:64px; height:64px; flex:none;}
+@media (max-width:900px){ .tt-ico{width:54px; height:54px;} }
 @media (max-width:900px){
   .timetable, .timetable tbody, .timetable tr, .timetable td{display:block; width:100%;}
   .timetable thead{display:none;}
@@ -378,7 +382,10 @@ p{margin:0 0 1em;}
 .card > h2{font-size:clamp(28px,3.2vw,36px);}
 
 /* Detail kurzu */
-.course{scroll-margin-top:100px;}
+.course{scroll-margin-top:100px; position:relative;}
+.course-ico{position:absolute; top:26px; right:30px; width:104px; height:104px;}
+.course > h2, .course > .subtitle{padding-right:120px;}
+@media (max-width:700px){ .course-ico{position:static; display:block; width:72px; height:72px; margin:-6px 0 8px;} .course > h2, .course > .subtitle{padding-right:0;} }
 .course .subtitle{font-family:'Kalam',cursive; font-weight:700; color:var(--red); font-size:23px; line-height:1.3; margin-top:-6px;}
 .facts{display:flex; flex-wrap:wrap; gap:8px 10px; margin:18px 0 22px; padding:0; list-style:none;}
 .facts li{background:var(--desk); color:var(--ink); font-weight:700; font-size:16px; padding:6px 12px; border-radius:6px; border:1.5px solid var(--line);}

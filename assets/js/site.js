@@ -105,24 +105,55 @@
   }
 })();
 
-// Hodnotenia účastníkov – po troch, tlačidlo „Ďalšie odkazy“
+// Hodnotenia účastníkov – po troch, samy sa striedajú, dajú sa prepínať aj ručne
 (function(){
   var box = document.querySelector('[data-quotes]');
   if(!box) return;
+  var grid = box.querySelector('.pads-grid');
   var pads = Array.prototype.slice.call(box.querySelectorAll('.pad'));
   var count = box.querySelector('.q-count');
+  var pauseBtn = box.querySelector('.q-pause');
   var per = 3, pages = Math.ceil(pads.length / per), page = 0, colors = ['pad-y','pad-b','pad-g'];
-  var show = function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null, stopped = false, busy = false, DELAY = 10000, FADE = 600;
+  try{ if(/[?&]upravit/.test(location.search) || sessionStorage.getItem('ds-edit') === '1') stopped = true; }catch(e){}
+  var render = function(){
     pads.forEach(function(p){ p.hidden = true; p.classList.remove('pad-y','pad-b','pad-g'); });
-    var grid = pads[0].parentNode;
     for(var k = 0; k < per; k++){
       var p = pads[(page * per + k) % pads.length];
       p.hidden = false; p.classList.add(colors[k]); grid.appendChild(p);
     }
     count.textContent = (page + 1) + ' / ' + pages;
   };
-  box.querySelector('.q-next').addEventListener('click', function(){ page = (page + 1) % pages; show(); });
-  show();
+  var go = function(n){
+    if(busy) return;
+    var target = (n + pages) % pages;
+    if(reduce){ page = target; render(); return; }
+    busy = true;
+    grid.classList.add('fading');
+    setTimeout(function(){
+      page = target; render();
+      grid.classList.remove('fading');
+      busy = false;
+    }, FADE);
+  };
+  var start = function(){ if(!reduce && !stopped && !timer) timer = setInterval(function(){ go(page + 1); }, DELAY); };
+  var stop = function(){ clearInterval(timer); timer = null; };
+  var restart = function(){ stop(); start(); };
+  box.querySelector('.q-next').addEventListener('click', function(){ go(page + 1); restart(); });
+  box.querySelector('.q-prev').addEventListener('click', function(){ go(page - 1); restart(); });
+  pauseBtn.addEventListener('click', function(){
+    stopped = !stopped;
+    pauseBtn.textContent = stopped ? 'Spustiť' : 'Zastaviť';
+    stopped ? stop() : start();
+  });
+  grid.addEventListener('mouseenter', stop);
+  grid.addEventListener('mouseleave', start);
+  box.addEventListener('focusin', stop);
+  box.addEventListener('focusout', function(e){ if(!box.contains(e.relatedTarget)) start(); });
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  render();
+  start();
 })();
 
 // Režim úprav textov (stránka.html?upravit) – editor sa načíta len vtedy

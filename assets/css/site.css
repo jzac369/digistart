@@ -533,8 +533,12 @@ p{margin:0 0 1em;}
 .btn-more:hover{background:var(--paper);}
 .btn-more:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink);}
 .q-count{font-weight:700; color:var(--muted);}
+.pads-grid{transition:opacity .6s ease;}
+.pads-grid.fading{opacity:0;}
+.q-pause{margin-left:auto; background:none; border:0; padding:8px 4px; font:700 15px 'Atkinson Hyperlegible', sans-serif; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+.q-pause:hover{color:var(--ink);}
 @media (max-width:900px){ .pads-grid{grid-template-columns:1fr; max-width:560px; gap:34px;} .pad-b{margin-top:0;} }
-@media (prefers-reduced-motion:reduce){ .pad{transform:none;} }
+@media (prefers-reduced-motion:reduce){ .pad{transform:none;} .pads-grid{transition:none;} .q-pause{display:none;} }
 
 /* ---------- Rezervačný kalendár ---------- */
 .booking{display:grid; grid-template-columns:minmax(300px,420px) 1fr; gap:36px; align-items:start;}

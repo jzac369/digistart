@@ -672,3 +672,4 @@ button.bk-day{cursor:pointer; font-weight:700;}
   .card{padding:20px 16px !important; margin-bottom:22px !important;}
 }
 .notes-wide{max-width:820px;}
+.bk-empty-note.in-side{margin-top:0; max-width:none;}

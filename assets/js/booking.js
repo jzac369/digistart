@@ -78,7 +78,16 @@ function termCard(t) {
   </li>`;
 }
 
+// Žltá poznámka „Nevidíte voľný termín?“: keď nie sú termíny, stojí vedľa kalendára, inak pod ním
+const noteHome = emptyNote.parentNode;
+const noteNext = emptyNote.nextSibling;
+function placeNote(inSide) {
+  if (inSide) { sideEl.appendChild(emptyNote); emptyNote.classList.add('in-side'); }
+  else if (emptyNote.parentNode !== noteHome) { noteHome.insertBefore(emptyNote, noteNext); emptyNote.classList.remove('in-side'); }
+}
+
 function renderSide() {
+  placeNote(false);
   emptyNote.classList.toggle('is-strong', !terms.some(t => free(t) > 0));
   if (selectedDay) {
     const list = terms.filter(t => t.datum === selectedDay);
@@ -89,9 +98,8 @@ function renderSide() {
   }
   const upcoming = terms.slice(0, 8);
   if (!upcoming.length) {
-    sideEl.innerHTML = `<h2 class="bk-side-title" tabindex="-1">Najbližšie termíny</h2>
-      <div class="bk-empty-box"><p><strong>Momentálne tu nie sú vypísané žiadne termíny.</strong></p>
-      <p>Nové workshopy práve pripravujeme. Zavolajte na <a href="tel:+421951516615">0951 516 615</a> alebo nám <a href="index.html#kontakt">nechajte kontakt</a> a ozveme sa, keď vypíšeme nový termín.</p></div>`;
+    sideEl.innerHTML = '';
+    placeNote(true);
     return;
   }
   sideEl.innerHTML = `<h2 class="bk-side-title" tabindex="-1">Najbližšie termíny</h2><ul class="bk-terms">${upcoming.map(termCard).join('')}</ul>`;

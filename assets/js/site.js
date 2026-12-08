@@ -105,36 +105,24 @@
   }
 })();
 
-// Striedanie hodnotení účastníkov
+// Hodnotenia účastníkov – po troch, tlačidlo „Ďalšie odkazy“
 (function(){
   var box = document.querySelector('[data-quotes]');
   if(!box) return;
-  var slides = Array.prototype.slice.call(box.querySelectorAll('.quote'));
+  var pads = Array.prototype.slice.call(box.querySelectorAll('.pad'));
   var count = box.querySelector('.q-count');
-  var pauseBtn = box.querySelector('.q-pause');
-  var i = 0, timer = null, stopped = false;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var show = function(n){
-    slides[i].hidden = true;
-    i = (n + slides.length) % slides.length;
-    slides[i].hidden = false;
-    count.textContent = (i + 1) + ' / ' + slides.length;
+  var per = 3, pages = Math.ceil(pads.length / per), page = 0, colors = ['pad-y','pad-b','pad-g'];
+  var show = function(){
+    pads.forEach(function(p){ p.hidden = true; p.classList.remove('pad-y','pad-b','pad-g'); });
+    var grid = pads[0].parentNode;
+    for(var k = 0; k < per; k++){
+      var p = pads[(page * per + k) % pads.length];
+      p.hidden = false; p.classList.add(colors[k]); grid.appendChild(p);
+    }
+    count.textContent = (page + 1) + ' / ' + pages;
   };
-  var start = function(){ if(!reduce && !stopped && !timer) timer = setInterval(function(){ show(i + 1); }, 9000); };
-  var stop = function(){ clearInterval(timer); timer = null; };
-  box.querySelector('.q-prev').addEventListener('click', function(){ show(i - 1); stop(); start(); });
-  box.querySelector('.q-next').addEventListener('click', function(){ show(i + 1); stop(); start(); });
-  pauseBtn.addEventListener('click', function(){
-    stopped = !stopped;
-    pauseBtn.textContent = stopped ? 'Spustiť' : 'Zastaviť';
-    pauseBtn.setAttribute('aria-label', stopped ? 'Spustiť striedanie' : 'Zastaviť striedanie');
-    stopped ? stop() : start();
-  });
-  box.addEventListener('mouseenter', stop);
-  box.addEventListener('mouseleave', start);
-  box.addEventListener('focusin', stop);
-  box.addEventListener('focusout', function(e){ if(!box.contains(e.relatedTarget)) start(); });
-  start();
+  box.querySelector('.q-next').addEventListener('click', function(){ page = (page + 1) % pages; show(); });
+  show();
 })();
 
 // Režim úprav textov (stránka.html?upravit) – editor sa načíta len vtedy
